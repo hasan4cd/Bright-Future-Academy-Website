@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="./Images/title-logo.png" type="image/x-icon">
+    <title>Bright Future Academy - About Us</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            padding-top: 76px;
+            background-color: #f8f9fa;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, #1f2937, #111827);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 5px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ffc107 !important;
+        }
+
+        .btn-contact {
+            background-color: #ffc107;
+            color: #212529;
+            font-weight: 600;
+            padding: 8px 25px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-contact:hover {
+            background-color: #e0a800;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 193, 7, 0.4);
+        }
+
+        /* Page Header/Banner */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url("./Images/slider-img-3.jpg");
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb {
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-flex;
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+
+        .breadcrumb-item a {
+            color: #ffc107;
+            text-decoration: none;
+        }
+
+        .breadcrumb-item.active {
+            color: white;
+        }
+
+        /* Features/Mission Cards */
+        .mission-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: transform 0.3s ease;
+            border-top: 5px solid #ffc107;
+        }
+
+        @media (min-width: 768px) {
+            .mission-card {
+                padding: 40px;
+            }
+        }
+
+        .mission-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .mission-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .mission-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+                margin-bottom: 25px;
+            }
+        }
+
+        /* Team Section */
+        .team-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .team-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+            /* background-color: #f3f4f6; Removed to ensure full-bleed image */
+        }
+
+        .team-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            /* Ensures faces are visible and not cropped */
+            transition: transform 0.5s ease;
+        }
+
+        .team-card:hover .team-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .team-social {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            background: rgba(33, 37, 41, 0.9);
+            padding: 10px 0;
+            text-align: center;
+            transition: bottom 0.3s ease;
+        }
+
+        .team-card:hover .team-social {
+            bottom: 0px;
+        }
+
+        .team-social a {
+            color: white;
+            margin: 0 10px;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .team-social a:hover {
+            color: #ffc107;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #212529 0%, #343a40 100%);
+            color: white;
+            padding: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+            .stats-section {
+                padding: 80px 0;
+            }
+        }
+
+        .stats-box h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffc107;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .stats-box h2 {
+                font-size: 3.5rem;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111827;
+            color: #d1d5db;
+        }
+
+        footer h5 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        footer ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        footer a {
+            color: #9ca3af;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: #ffc107;
+            text-decoration: none;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #ffc107;
+            color: #111;
+            transform: translateY(-3px);
+        }
+
+        /* Mobile Navbar Improvements */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: rgba(31, 41, 55, 0.98);
+                padding: 20px;
+                border-radius: 15px;
+                margin-top: 15px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                max-height: 80vh;
+                overflow-y: auto;
+            }
+
+            .navbar-nav {
+                text-align: center;
+            }
+
+            .nav-item {
+                margin: 10px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                padding-bottom: 10px;
+            }
+
+            .nav-item:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+
+            .btn-contact {
+                display: block;
+                width: 100%;
+                margin-left: 0 !important;
+                margin-top: 15px;
+            }
+
+            .navbar-brand {
+                font-size: 1.1rem;
+                max-width: 70%;
+            }
+
+            .navbar-brand span {
+                display: inline-block;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                vertical-align: middle;
+            }
+
+            .navbar-brand i {
+                font-size: 1.2rem !important;
+            }
+
+            .navbar-toggler {
+                padding: 4px 8px;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Mobile Content Adjustments */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.5rem;
+            }
+
+            .page-header {
+                padding: 60px 0;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+
+            .files-wrapper {
+                /* General wrapper adjustment just in case */
+                padding: 0 15px;
+            }
+
+            .display-4,
+            .display-5 {
+                font-size: 2rem;
+                /* Reduced heading sizes */
+            }
+
+            .lead {
+                font-size: 1rem;
+            }
+
+            .mission-card {
+                margin-bottom: 20px;
+                /* Separation for stacked cards */
+                padding: 30px 20px;
+            }
+
+            .stats-section {
+                padding: 50px 0;
+            }
+
+            .stats-box {
+                margin-bottom: 30px;
+            }
+
+            /* Footer center alignment on mobile */
+            footer {
+                text-align: center;
+            }
+
+            footer .social-links {
+                justify-content: center;
+                margin-top: 15px;
+            }
+
+            footer h5 {
+                margin-top: 25px;
+            }
+
+            footer li.d-flex {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .navbar-brand {
+                font-size: 1rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .btn-contact {
+                font-size: 0.9rem;
+                padding: 8px 20px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top animate__animated animate__fadeInDown">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fas fa-graduation-cap text-warning me-2 fs-3"></i>
+                <span>Bright Future <span class="text-warning">Academy</span></span>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="courses.html">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="admissions.html">Admissions</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-contact" href="contact.html">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header animate__animated animate__fadeIn">
+        <div class="container py-3 py-md-5">
+            <h1 class="display-3 fw-bold mb-3">About Us</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">About Us</li>
+                </ol>
+            </nav>
+            <p class="fs-5 fs-md-4 mt-3 text-light opacity-75 mx-auto" style="max-width: 700px;">Building Strong
+                Foundations for a Bright Future</p>
+        </div>
+    </header>
+
+    <!-- Our Story Section -->
+    <section class="py-5">
+        <div class="container text-center text-lg-start">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-lg-6 animate__animated animate__fadeInLeft">
+                    <div class="position-relative">
+                        <img src="./Images/academy-img.jpg" class="img-fluid rounded-4 shadow-lg"
+                            alt="About our Academy">
+                        <div
+                            class="position-absolute bottom-0 end-0 bg-warning p-3 p-md-4 rounded-4 shadow-lg mb-n3 me-n3 mb-md-n4 me-md-n4">
+                            <h2 class="fw-bold mb-0 display-6 display-md-4">10+</h2>
+                            <p class="mb-0 fw-bold small">Years of Excellence</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 animate__animated animate__fadeInRight mt-5 mt-lg-0">
+                    <h6 class="text-warning text-uppercase fw-bold ls-2">Our Story</h6>
+                    <h2 class="fw-bold mb-4 display-6 display-md-5">Empowering Minds, Shaping Futures</h2>
+                    <p class="text-secondary lead fs-6 fs-md-5">
+                        Bright Future Coaching Academy ka qiyam quality education aur concept-based learning ke vision
+                        ke sath kiya gaya.
+                        Hamne apna safar ek choti si class se shuru kiya aur aaj hazaron students academic success hasil
+                        kar chuke hain.
+                    </p>
+                    <p class="text-muted mb-4 small">
+                        Ham har student ko individual attention dete hain aur unki full potential tak pohanchne me help
+                        karte hain.
+                        Discipline, dedication aur excellence hamari pehchan hai.
+                    </p>
+
+                    <div class="row g-3 g-md-4 mt-2 justify-content-center justify-content-lg-start">
+                        <div class="col-6 col-sm-5 col-lg-6">
+                            <div class="d-flex align-items-center justify-content-center justify-content-lg-start">
+                                <i class="fas fa-check-circle text-warning fs-5 me-2 me-md-3"></i>
+                                <span class="fw-bold text-dark small text-nowrap">Expert Faculty</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-5 col-lg-6">
+                            <div class="d-flex align-items-center justify-content-center justify-content-lg-start">
+                                <i class="fas fa-check-circle text-warning fs-5 me-2 me-md-3"></i>
+                                <span class="fw-bold text-dark small text-nowrap">Modern Facilities</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-5 col-lg-6">
+                            <div class="d-flex align-items-center justify-content-center justify-content-lg-start">
+                                <i class="fas fa-check-circle text-warning fs-5 me-2 me-md-3"></i>
+                                <span class="fw-bold text-dark small text-nowrap">Proven Results</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-5 col-lg-6">
+                            <div class="d-flex align-items-center justify-content-center justify-content-lg-start">
+                                <i class="fas fa-check-circle text-warning fs-5 me-2 me-md-3"></i>
+                                <span class="fw-bold text-dark small text-nowrap">Career Growth</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="py-5 bg-light">
+        <div class="container text-center">
+            <div class="mb-5 animate__animated animate__fadeInUp">
+                <h6 class="text-warning text-uppercase fw-bold ls-2">Our Values</h6>
+                <h2 class="fw-bold display-6">Mission & Vision</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 animate__animated animate__fadeInLeft">
+                    <div class="mission-card text-center text-md-start">
+                        <div class="mission-icon mx-auto mx-md-0">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3 fs-4">Our Mission</h3>
+                        <p class="text-muted fs-6 mb-0">
+                            Concept-based learning provide karna, students ka confidence build karna,
+                            aur academic excellence tak pohanchana hamara mission hai. We strive to create
+                            an environment where every student feels valued and empowered to achieve their dreams.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 animate__animated animate__fadeInRight">
+                    <div class="mission-card text-center text-md-start">
+                        <div class="mission-icon mx-auto mx-md-0">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3 fs-4">Our Vision</h3>
+                        <p class="text-muted fs-6 mb-0">
+                            Region ka leading coaching institute banna aur future doctors,
+                            engineers aur professionals prepare karna hamari vision hai. We aim to set
+                            new standards in education through innovation, dedication, and integrity.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-5">
+        <div class="container text-center">
+            <div class="mb-5 animate__animated animate__fadeInUp">
+                <h6 class="text-warning text-uppercase fw-bold ls-2">Expert Faculty</h6>
+                <h2 class="fw-bold display-6">Meet Our Team</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">Our teachers are mentors who guide you towards
+                    success.</p>
+            </div>
+
+            <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3 justify-content-center">
+                <!-- Team Member 1 -->
+                <div class="col animate__animated animate__fadeInUp">
+                    <div class="team-card h-100">
+                        <div class="team-img-wrapper">
+                            <img src="./Images/Teacher-2.png" alt="Sir Ahmed Khan">
+                            <div class="team-social">
+                                <a href="https://www.facebook.com/" target="_blank"><i
+                                        class="fab fa-facebook-f"></i></a>
+                                <a href="https://www.twitter.com/" target="_blank"><i class="fab fa-twitter"></i></a>
+                                <a href="https://www.linkedin.com/" target="_blank"><i
+                                        class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h5 class="fw-bold mb-1">Sir Ahmed Khan</h5>
+                            <span class="text-warning fw-medium small">Physics Specialist</span>
+                            <p class="text-muted mt-3 small mb-0">10+ Years Experience in teaching Physics to Matric and
+                                Intermediate students.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="col animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                    <div class="team-card h-100">
+                        <div class="team-img-wrapper">
+                            <img src="./Images/teacher-img.png" alt="Mr. Rizwan Ali">
+                            <div class="team-social">
+                                <a href="https://www.facebook.com/" target="_blank"><i
+                                        class="fab fa-facebook-f"></i></a>
+                                <a href="https://www.twitter.com/" target="_blank"><i class="fab fa-twitter"></i></a>
+                                <a href="https://www.linkedin.com/" target="_blank"><i
+                                        class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h5 class="fw-bold mb-1">Mr. Rizwan Ali</h5>
+                            <span class="text-warning fw-medium small">Biology Expert</span>
+                            <p class="text-muted mt-3 small mb-0">20 Years Experience. Renowned for clarifying complex
+                                biological concepts.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="col animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                    <div class="team-card h-100">
+                        <div class="team-img-wrapper">
+                            <img src="./Images/Teacher-3.png" alt="Sir Usman Tariq">
+                            <div class="team-social">
+                                <a href="https://www.facebook.com/" target="_blank"><i
+                                        class="fab fa-facebook-f"></i></a>
+                                <a href="https://www.twitter.com/" target="_blank"><i class="fab fa-twitter"></i></a>
+                                <a href="https://www.linkedin.com/" target="_blank"><i
+                                        class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h5 class="fw-bold mb-1">Sir Usman Tariq</h5>
+                            <span class="text-warning fw-medium small">Mathematics Expert</span>
+                            <p class="text-muted mt-3 small mb-0">12+ Years Experience. Helps students master Math with
+                                easy
+                                techniques.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section animate__animated animate__fadeInUp">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-6 col-md-3">
+                    <div class="stats-box">
+                        <i class="fas fa-user-graduate fs-2 fs-md-1 text-secondary mb-3"></i>
+                        <h2>5000+</h2>
+                        <p class="text-light opacity-75 small mb-0">Successful Students</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stats-box">
+                        <i class="fas fa-trophy fs-2 fs-md-1 text-secondary mb-3"></i>
+                        <h2>95%</h2>
+                        <p class="text-light opacity-75 small mb-0">Success Rate</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stats-box">
+                        <i class="fas fa-chalkboard-teacher fs-2 fs-md-1 text-secondary mb-3"></i>
+                        <h2>15+</h2>
+                        <p class="text-light opacity-75 small mb-0">Expert Teachers</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stats-box">
+                        <i class="fas fa-history fs-2 fs-md-1 text-secondary mb-3"></i>
+                        <h2>10+</h2>
+                        <p class="text-light opacity-75 small mb-0">Years Experience</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5">
+        <div class="container animate__animated animate__fadeInUp">
+            <div class="bg-warning rounded-4 p-4 p-md-5 text-center shadow position-relative overflow-hidden">
+                <div class="position-relative z-1">
+                    <h2 class="fw-bold display-6 mb-3">Ready to Join Bright Future Academy?</h2>
+                    <p class="lead mb-4 text-dark opacity-75 fs-6 fs-md-5">Take the first step towards a successful
+                        career. Enroll today!</p>
+                    <a href="admissions.html" class="btn btn-dark btn-lg rounded-pill px-4 px-md-5 fw-bold fs-6">Apply
+                        Now</a>
+                </div>
+                <div class="position-absolute top-0 start-0 w-100 h-100"
+                    style="background: rgba(255,255,255,0.2); clip-path: circle(30% at 10% 90%);"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-5 pb-4 mt-5 animate__animated animate__fadeInUp">
+        <div class="container">
+            <div class="row g-4 text-center text-md-start">
+
+                <!-- Brand -->
+                <div class="col-lg-4 col-md-6">
+                    <a href="#"
+                        class="text-decoration-none d-flex align-items-center justify-content-center justify-content-md-start mb-3 text-white">
+                        <i class="fas fa-graduation-cap text-warning fs-3 me-2"></i>
+                        <h4 class="m-0 fw-bold">Bright Future Academy</h4>
+                    </a>
+                    <p class="small">High-quality education with experienced teachers, modern methods, and a
+                        supportive environment for your academic growth.</p>
+                    <div class="social-links mt-3 d-flex justify-content-center justify-content-md-start">
+                        <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.whatsapp.com/" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://twitter.com/" target="_blank"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="mb-4">Quick Links</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="index.html" class="text-decoration-none">Home</a></li>
+                        <li><a href="courses.html" class="text-decoration-none">Courses</a></li>
+                        <li><a href="about.html" class="text-decoration-none text-warning">About</a></li>
+                        <li><a href="admissions.html" class="text-decoration-none">Admissions</a></li>
+                        <li><a href="contact.html" class="text-decoration-none">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Featured Courses -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Our Courses</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="courses.html" class="text-decoration-none">Matriculation (Science)</a></li>
+                        <li><a href="courses.html" class="text-decoration-none">F.Sc (Pre-Med/Eng)</a></li>
+                        <li><a href="courses.html" class="text-decoration-none">ICS & I.Com</a></li>
+                        <li><a href="courses.html" class="text-decoration-none">Entry Test (MDCAT/ECAT)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Contact Us</h5>
+                    <ul class="list-unstyled small">
+                        <li class="d-flex justify-content-center justify-content-md-start mb-3">
+                            <i class="fas fa-map-marker-alt text-warning mt-1 me-3"></i>
+                            <span>Main Road, Your City, Pakistan</span>
+                        </li>
+                        <li class="d-flex justify-content-center justify-content-md-start mb-3">
+                            <i class="fas fa-phone-alt text-warning mt-1 me-3"></i>
+                            <span>+92 3XXXXXXXXX</span>
+                        </li>
+                        <li class="d-flex justify-content-center justify-content-md-start">
+                            <i class="fas fa-envelope text-warning mt-1 me-3"></i>
+                            <span>info@brightfuture.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <hr class="my-4 border-secondary opacity-25">
+
+            <div class="text-center">
+                <small class="opacity-75">&copy; 2026 Bright Future Coaching Academy. All Rights Reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

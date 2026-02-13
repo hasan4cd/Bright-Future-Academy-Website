@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="./Images/title-logo.png" type="image/x-icon">
+    <title>Bright Future Academy - Course</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            padding-top: 76px;
+            /* Height of fixed navbar */
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: linear-gradient(90deg, #1f2937, #111827);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 5px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ffc107 !important;
+        }
+
+        .btn-contact {
+            background-color: #ffc107;
+            color: #212529;
+            font-weight: 600;
+            padding: 8px 25px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-contact:hover {
+            background-color: #e0a800;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 193, 7, 0.4);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url("./Images/hero-section-img.png");
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb {
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-flex;
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+
+        .breadcrumb-item a {
+            color: #ffc107;
+            text-decoration: none;
+        }
+
+        .breadcrumb-item.active {
+            color: white;
+        }
+
+        /* Category Buttons */
+        .category-btn {
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+
+        .category-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Course Cards */
+        .course-card {
+            border: none;
+            border-radius: 15px;
+            background: #fff;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .card-img-wrapper {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            .card-img-wrapper {
+                height: 220px;
+            }
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .course-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .card-body {
+            padding: 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .card-body {
+                padding: 1.5rem;
+            }
+        }
+
+        .badge-duration {
+            background-color: rgba(255, 193, 7, 0.15);
+            color: #d39e00;
+            font-size: 0.8rem;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .badge-duration {
+                font-size: 0.85rem;
+                padding: 6px 12px;
+            }
+        }
+
+        .btn-course {
+            width: 100%;
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 768px) {
+            .btn-course {
+                font-size: 1rem;
+            }
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(45deg, #ff9800, #ffc107);
+            padding: 60px 0;
+            margin-top: 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 152, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111827;
+            color: #d1d5db;
+        }
+
+        footer h5 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        footer ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        footer a {
+            color: #9ca3af;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: #ffc107;
+            text-decoration: none;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #ffc107;
+            color: #111;
+            transform: translateY(-3px);
+        }
+
+        /* Mobile Navbar Improvements */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: rgba(31, 41, 55, 0.98);
+                padding: 20px;
+                border-radius: 15px;
+                margin-top: 15px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                max-height: 80vh;
+                overflow-y: auto;
+            }
+
+            .navbar-nav {
+                text-align: center;
+            }
+
+            .nav-item {
+                margin: 10px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                padding-bottom: 10px;
+            }
+
+            .nav-item:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+
+            .btn-contact {
+                display: block;
+                width: 100%;
+                margin-left: 0 !important;
+                margin-top: 15px;
+            }
+
+            .navbar-brand {
+                font-size: 1.1rem;
+                max-width: 70%;
+            }
+
+            .navbar-brand span {
+                display: inline-block;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                vertical-align: middle;
+            }
+
+            .navbar-brand i {
+                font-size: 1.2rem !important;
+            }
+
+            .navbar-toggler {
+                padding: 4px 8px;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Mobile Content Adjustments */
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 60px 0;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+
+            .cta-section {
+                padding: 40px 20px;
+            }
+
+            .display-5 {
+                font-size: 1.75rem;
+            }
+
+            /* Footer center alignment on mobile */
+            footer {
+                text-align: center;
+            }
+
+            footer .social-links {
+                justify-content: center;
+                margin-top: 15px;
+            }
+
+            footer h5 {
+                margin-top: 25px;
+                margin-bottom: 1.5rem !important;
+            }
+
+            footer li.d-flex {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .navbar-brand {
+                font-size: 1rem;
+            }
+
+            .category-btn {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top animate__animated animate__fadeInDown">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fas fa-graduation-cap text-warning me-2 fs-3"></i>
+                <span>Bright Future <span class="text-warning">Academy</span></span>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="courses.html">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="admissions.html">Admissions</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-contact" href="contact.html">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header animate__animated animate__fadeIn">
+        <div class="container py-3 py-md-5">
+            <h1 class="display-3 fw-bold mb-3">Our Courses</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Courses</li>
+                </ol>
+            </nav>
+            <p class="fs-5 fs-md-4 mt-3 text-light opacity-75 mx-auto" style="max-width: 700px;">Empowering students
+                with top-tier education and career-focused
+                skills.</p>
+        </div>
+    </header>
+
+    <!-- Course Categories -->
+    <section class="container py-4">
+        <div class="d-flex flex-wrap justify-content-center gap-2 animate__animated animate__fadeInUp">
+            <button class="btn btn-warning category-btn text-dark">All Courses</button>
+            <button class="btn btn-outline-dark category-btn">Matric</button>
+            <button class="btn btn-outline-dark category-btn">Intermediate</button>
+            <button class="btn btn-outline-dark category-btn">Entry Test</button>
+            <button class="btn btn-outline-dark category-btn">Computer Courses</button>
+        </div>
+    </section>
+
+    <!-- Courses Grid -->
+    <section class="container py-5">
+        <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3">
+
+            <!-- Matric Classes -->
+            <div class="col animate__animated animate__fadeInUp">
+                <div class="card course-card shadow-sm">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7" alt="Matric Classes">
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge-duration align-self-start"><i class="far fa-clock me-1"></i> 1 Year</span>
+                        <h4 class="card-title fw-bold mt-2 fs-5 fs-md-4">Matric Classes (9th & 10th)</h4>
+                        <p class="card-text text-muted flex-grow-1 small">Comprehensive coaching for Science subjects
+                            ensuring
+                            conceptual clarity and board exam success.</p>
+                        <div class="mt-3">
+                            <a href="#" class="btn btn-warning btn-course">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intermediate Classes -->
+            <div class="col animate__animated animate__fadeInUp animate__delay-1s">
+                <div class="card course-card shadow-sm">
+                    <div class="card-img-wrapper">
+                        <img src="./Images/hero-section-img.png" alt="Intermediate Classes">
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge-duration align-self-start"><i class="far fa-clock me-1"></i> 2 Years</span>
+                        <h4 class="card-title fw-bold mt-2 fs-5 fs-md-4">Intermediate Classes</h4>
+                        <p class="card-text text-muted flex-grow-1 small">Expert guidance for Pre-Medical,
+                            Pre-Engineering &
+                            ICS students with regular assessments.</p>
+                        <div class="mt-3">
+                            <a href="#" class="btn btn-warning btn-course">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Entry Test Preparation -->
+            <div class="col animate__animated animate__fadeInUp animate__delay-2s">
+                <div class="card course-card shadow-sm">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173"
+                            alt="Entry Test Preparation">
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge-duration align-self-start"><i class="far fa-clock me-1"></i> 4–6
+                            Months</span>
+                        <h4 class="card-title fw-bold mt-2 fs-5 fs-md-4">Entry Test Prep</h4>
+                        <p class="card-text text-muted flex-grow-1 small">Focused preparation for MDCAT, ECAT, and other
+                            competitive exams with mock tests.</p>
+                        <div class="mt-3">
+                            <a href="#" class="btn btn-warning btn-course">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Computer Courses -->
+            <div class="col animate__animated animate__fadeInUp animate__delay-3s">
+                <div class="card course-card shadow-sm">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085" alt="Computer Courses">
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge-duration align-self-start"><i class="far fa-clock me-1"></i> Variable</span>
+                        <h4 class="card-title fw-bold mt-2 fs-5 fs-md-4">Computer & IT Courses</h4>
+                        <p class="card-text text-muted flex-grow-1 small">Practical training in Web Development, Graphic
+                            Design, and Office Management.</p>
+                        <div class="mt-3">
+                            <a href="#" class="btn btn-warning btn-course">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <div class="container animate__animated animate__fadeInUp">
+        <div class="cta-section text-center text-white p-4 p-md-5 rounded-4 position-relative overflow-hidden">
+            <div class="position-relative z-1">
+                <h2 class="fw-bold mb-3 display-5">Start Your Journey Today!</h2>
+                <p class="fs-5 mb-4 opacity-75">Join hundreds of successful students achieving their dreams.</p>
+                <a href="#" class="btn btn-light text-warning fw-bold px-5 py-3 rounded-pill shadow-lg">Apply Now</a>
+            </div>
+            <!-- Decorative circle -->
+            <div class="position-absolute top-0 start-0 w-100 h-100"
+                style="background: rgba(255,255,255,0.1); clip-path: circle(30% at 10% 10%);"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="pt-5 pb-4 mt-5 animate__animated animate__fadeInUp">
+        <div class="container">
+            <div class="row g-4 text-center text-md-start">
+
+                <!-- Brand -->
+                <div class="col-lg-4 col-md-6">
+                    <a href="#"
+                        class="text-decoration-none d-flex align-items-center justify-content-center justify-content-md-start mb-3 text-white">
+                        <i class="fas fa-graduation-cap text-warning fs-3 me-2"></i>
+                        <h4 class="m-0 fw-bold">Bright Future Academy</h4>
+                    </a>
+                    <p class="small">High-quality education with experienced teachers, modern methods, and a
+                        supportive environment for your academic growth.</p>
+                    <div class="social-links mt-3 d-flex justify-content-center justify-content-md-start">
+                        <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.whatsapp.com/" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://twitter.com/" target="_blank"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="mb-4">Quick Links</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="index.html" class="text-decoration-none">Home</a></li>
+                        <li><a href="courses.html" class="text-decoration-none text-warning">Courses</a></li>
+                        <li><a href="about.html" class="text-decoration-none">About</a></li>
+                        <li><a href="admissions.html" class="text-decoration-none">Admissions</a></li>
+                        <li><a href="contact.html" class="text-decoration-none">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Featured Courses -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Our Courses</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="courses.html" class="text-decoration-none">Matriculation (Science)</a></li>
+                        <li><a href="courses.html" class="text-decoration-none">F.Sc (Pre-Med/Eng)</a></li>
+                        <li><a href="courses.html" class="text-decoration-none">ICS & I.Com</a></li>
+                        <li><a href="courses.html" class="text-decoration-none">Entry Test (MDCAT/ECAT)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Contact Us</h5>
+                    <ul class="list-unstyled small">
+                        <li class="d-flex justify-content-center justify-content-md-start mb-3">
+                            <i class="fas fa-map-marker-alt text-warning mt-1 me-3"></i>
+                            <span>Main Road, Your City, Pakistan</span>
+                        </li>
+                        <li class="d-flex justify-content-center justify-content-md-start mb-3">
+                            <i class="fas fa-phone-alt text-warning mt-1 me-3"></i>
+                            <span>+92 3XXXXXXXXX</span>
+                        </li>
+                        <li class="d-flex justify-content-center justify-content-md-start">
+                            <i class="fas fa-envelope text-warning mt-1 me-3"></i>
+                            <span>info@brightfuture.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <hr class="my-4 border-secondary opacity-25">
+
+            <div class="text-center">
+                <small class="opacity-75">&copy; 2026 Bright Future Coaching Academy. All Rights Reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

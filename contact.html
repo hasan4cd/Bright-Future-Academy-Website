@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="./Images/title-logo.png" type="image/x-icon">
+    <title>Bright Future Academy - Contact Us</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            padding-top: 76px;
+            background-color: #f8f9fa;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, #1f2937, #111827);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 5px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ffc107 !important;
+        }
+
+        .btn-contact {
+            background-color: #ffc107;
+            color: #212529;
+            font-weight: 600;
+            padding: 8px 25px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-contact:hover {
+            background-color: #e0a800;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 193, 7, 0.4);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url("https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=2070&auto=format&fit=crop");
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb {
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-flex;
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+
+        .breadcrumb-item a {
+            color: #ffc107;
+            text-decoration: none;
+        }
+
+        .breadcrumb-item.active {
+            color: white;
+        }
+
+        /* Contact Info Cards */
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            height: 100%;
+            text-align: center;
+            border-bottom: 4px solid #ffc107;
+        }
+
+        @media (min-width: 768px) {
+            .info-card {
+                padding: 30px;
+            }
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 15px;
+        }
+
+        @media (min-width: 768px) {
+            .info-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 1.8rem;
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Form Section */
+        .form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 1px solid #dee2e6;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #ffc107;
+            box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25);
+        }
+
+        .btn-submit {
+            background-color: #212529;
+            color: white;
+            padding: 12px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-submit:hover {
+            background-color: #ffc107;
+            color: #212529;
+            transform: translateY(-2px);
+        }
+
+        /* Map */
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 350px;
+        }
+
+        @media (min-width: 768px) {
+            .map-container {
+                height: 450px;
+            }
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111827;
+            color: #d1d5db;
+        }
+
+        footer h5 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        footer ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        footer a {
+            color: #9ca3af;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: #ffc107;
+            text-decoration: none;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #ffc107;
+            color: #111;
+            transform: translateY(-3px);
+        }
+
+        /* Mobile Navbar Improvements */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: rgba(31, 41, 55, 0.98);
+                padding: 20px;
+                border-radius: 15px;
+                margin-top: 15px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                max-height: 80vh;
+                overflow-y: auto;
+            }
+
+            .navbar-nav {
+                text-align: center;
+            }
+
+            .nav-item {
+                margin: 10px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                padding-bottom: 10px;
+            }
+
+            .nav-item:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+
+            .btn-contact {
+                display: block;
+                width: 100%;
+                margin-left: 0 !important;
+                margin-top: 15px;
+            }
+
+            .navbar-brand {
+                font-size: 1.1rem;
+                max-width: 70%;
+            }
+
+            .navbar-brand span {
+                display: inline-block;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                vertical-align: middle;
+            }
+
+            .navbar-brand i {
+                font-size: 1.2rem !important;
+            }
+
+            .navbar-toggler {
+                padding: 4px 8px;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Mobile Content Adjustments */
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 60px 0;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+
+            .form-container {
+                padding: 25px;
+            }
+
+            /* Footer center alignment on mobile */
+            footer {
+                text-align: center;
+            }
+
+            footer .social-links {
+                justify-content: center;
+                margin-top: 15px;
+            }
+
+            footer h5 {
+                margin-top: 25px;
+                margin-bottom: 1.5rem !important;
+            }
+
+            footer li.d-flex {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .navbar-brand {
+                font-size: 1rem;
+            }
+
+            .btn-submit {
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top animate__animated animate__fadeInDown">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fas fa-graduation-cap text-warning me-2 fs-3"></i>
+                <span>Bright Future <span class="text-warning">Academy</span></span>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="courses.html">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="admissions.html">Admissions</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-contact" href="contact.html">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header animate__animated animate__fadeIn">
+        <div class="container py-3 py-md-5">
+            <h1 class="display-3 fw-bold mb-3">Contact Us</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Contact</li>
+                </ol>
+            </nav>
+            <p class="fs-5 fs-md-4 mt-3 text-light opacity-75 mx-auto" style="max-width: 700px;">We are here to answer
+                any questions you may have</p>
+        </div>
+    </header>
+
+    <!-- Contact Info Cards -->
+    <section class="py-5">
+        <div class="container animate__animated animate__fadeInUp">
+            <div class="row g-4 row-cols-1 row-cols-sm-2 row-cols-md-4">
+                <div class="col">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2 fs-6">Our Location</h5>
+                        <p class="text-muted mb-0 small">Main Road, Your City, Pakistan</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2 fs-6">Call Us</h5>
+                        <p class="text-muted mb-0 small">+92 3XX XXXXXXX</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2 fs-6">Email Us</h5>
+                        <p class="text-muted mb-0 small">info@brightfuture.com</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2 fs-6">Office Hours</h5>
+                        <p class="text-muted mb-0 small">Mon – Sat: 9AM – 5PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Map Section -->
+    <section class="py-5 bg-light" id="contactForm">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <!-- Form -->
+                <div class="col-lg-6 animate__animated animate__fadeInLeft">
+                    <div class="form-container">
+                        <h3 class="fw-bold mb-4 display-6 fs-4">Send us a Message</h3>
+                        <form>
+                            <div class="row g-3 g-md-4">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small">Full Name</label>
+                                    <input type="text" class="form-control" required placeholder="John Doe">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small">Email Address</label>
+                                    <input type="email" class="form-control" required placeholder="john@example.com">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small">Phone Number</label>
+                                    <input type="tel" class="form-control" required placeholder="+92 3XX XXXXXXX">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small">Subject</label>
+                                    <select class="form-select" required>
+                                        <option value="" selected disabled>-- Select --</option>
+                                        <option>Admission Inquiry</option>
+                                        <option>Course Details</option>
+                                        <option>Fee Structure</option>
+                                        <option>General Support</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-bold small">Your Message</label>
+                                    <textarea class="form-control" rows="5"
+                                        placeholder="How can we help you?"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-submit w-100 fs-6">Send Message</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Map -->
+                <div class="col-lg-6 animate__animated animate__fadeInRight">
+                    <div class="map-container">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14480.59379854581!2d67.09459295!3d24.85901535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33eaa89045761%3A0x63351910609a6327!2sGulshan-e-Iqbal%2C%20Karachi%2C%20Karachi%20City%2C%20Sindh%2C%20Pakistan!5e0!3m2!1sen!2s!4v1707572049383!5m2!1sen!2s"
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media CTA -->
+    <section class="py-5">
+        <div class="container text-center animate__animated animate__fadeInUp">
+            <h2 class="fw-bold mb-4">Connect on Social Media</h2>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="https://www.facebook.com/" target="_blank" class="btn btn-outline-primary rounded-pill px-4"><i
+                        class="fab fa-facebook-f me-2"></i>
+                    Facebook</a>
+                <a href="https://www.instagram.com/" target="_blank" class="btn btn-outline-danger rounded-pill px-4"><i
+                        class="fab fa-instagram me-2"></i>
+                    Instagram</a>
+                <a href="https://www.whatsapp.com/" target="_blank" class="btn btn-outline-success rounded-pill px-4"><i
+                        class="fab fa-whatsapp me-2"></i>
+                    WhatsApp</a>
+                <a href="https://www.youtube.com/" target="_blank" class="btn btn-outline-danger rounded-pill px-4"><i
+                        class="fab fa-youtube me-2"></i>
+                    YouTube</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-5 pb-4 mt-5 animate__animated animate__fadeInUp">
+        <div class="container">
+            <div class="row g-4 text-center text-md-start">
+
+                <!-- Brand -->
+                <div class="col-lg-4 col-md-6">
+                    <a href="index.html"
+                        class="text-decoration-none d-flex align-items-center justify-content-center justify-content-md-start mb-3 text-white">
+                        <i class="fas fa-graduation-cap text-warning fs-3 me-2"></i>
+                        <h4 class="m-0 fw-bold">Bright Future Academy</h4>
+                    </a>
+                    <p class="small">High-quality education with experienced teachers, modern methods, and a
+                        supportive environment for your academic growth.</p>
+                    <div class="social-links mt-3 d-flex justify-content-center justify-content-md-start">
+                        <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.whatsapp.com/" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://twitter.com/" target="_blank"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="mb-4">Quick Links</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="index.html" class="text-decoration-none">Home</a></li>
+                        <li><a href="courses.html" class="text-decoration-none">Courses</a></li>
+                        <li><a href="about.html" class="text-decoration-none">About</a></li>
+                        <li><a href="admissions.html" class="text-decoration-none">Admissions</a></li>
+                        <li><a href="contact.html" class="text-decoration-none text-warning">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Featured Courses -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Our Courses</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="courses.html" class="text-decoration-none">Matriculation (Science)</a></li>
+                        <li><a href="courses.html" class="text-decoration-none">F.Sc (Pre-Med/Eng)</a></li>
+                        <li><a href="courses.html" class="text-decoration-none">ICS & I.Com</a></li>
+                        <li><a href="courses.html" class="text-decoration-none">Entry Test (MDCAT/ECAT)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Contact Us</h5>
+                    <ul class="list-unstyled small">
+                        <li class="d-flex justify-content-center justify-content-md-start mb-3">
+                            <i class="fas fa-map-marker-alt text-warning mt-1 me-3"></i>
+                            <span>Main Road, Your City, Pakistan</span>
+                        </li>
+                        <li class="d-flex justify-content-center justify-content-md-start mb-3">
+                            <i class="fas fa-phone-alt text-warning mt-1 me-3"></i>
+                            <span>+92 3XXXXXXXXX</span>
+                        </li>
+                        <li class="d-flex justify-content-center justify-content-md-start">
+                            <i class="fas fa-envelope text-warning mt-1 me-3"></i>
+                            <span>info@brightfuture.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <hr class="my-4 border-secondary opacity-25">
+
+            <div class="text-center">
+                <small class="opacity-75">&copy; 2026 Bright Future Coaching Academy. All Rights Reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
